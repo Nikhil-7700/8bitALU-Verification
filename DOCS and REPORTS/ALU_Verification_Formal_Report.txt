@@ -3,9 +3,9 @@
 ====================================================================================
 
 Project:    8-bit ALU Functional Verification
-Engineer:   Padmanabha Nikhil Bhimavarapu
+Author:     Padmanabha Nikhil Bhimavarapu
 Date:       August 04, 2025
-Tool:       Questa Sim (batch mode, coverage reporting enabled)
+Tool:       Questa Sim
 
 ------------------------------------------------------------------------------------
 1. DUT & Verification Objective
@@ -99,3 +99,4 @@ Covergroup: alu_coverage::cg_alu
 - Testbench and framework archived for future reuse and regression.
 
 ====================================================================================
+
