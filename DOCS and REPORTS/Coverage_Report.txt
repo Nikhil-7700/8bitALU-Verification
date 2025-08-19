@@ -1,0 +1,216 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /alu_tb_sv_unit
+=== Design Unit: work.alu_tb_sv_unit
+=================================================================================
+
+Covergroup Coverage:
+    Covergroups                      1        na        na   100.00%
+        Coverpoints/Crosses         11        na        na        na
+            Covergroup Bins         41        41         0   100.00%
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /alu_tb_sv_unit/alu_coverage/cg_alu             100.00%        100          -    Covered              
+    covered/total bins:                                    41         41          -                      
+    missing/total bins:                                     0         41          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint a_cov                                  100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low                                            66          1          -    Covered              
+        bin mid                                            79          1          -    Covered              
+        bin high                                           55          1          -    Covered              
+    Coverpoint b_cov                                  100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low                                            94          1          -    Covered              
+        bin mid                                            69          1          -    Covered              
+        bin high                                           37          1          -    Covered              
+    Coverpoint op_cov                                 100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin op[0]                                          29          1          -    Covered              
+        bin op[1]                                          21          1          -    Covered              
+        bin op[2]                                          31          1          -    Covered              
+        bin op[3]                                          26          1          -    Covered              
+        bin op[4]                                          18          1          -    Covered              
+        bin op[5]                                          22          1          -    Covered              
+        bin op[6]                                          24          1          -    Covered              
+        bin op[7]                                          29          1          -    Covered              
+    Coverpoint carry_cov                              100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin values[0]                                     186          1          -    Covered              
+        bin values[1]                                      14          1          -    Covered              
+    Coverpoint ovf_cov                                100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin values[0]                                     159          1          -    Covered              
+        bin values[1]                                      41          1          -    Covered              
+    Coverpoint cmp_cov                                100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin eq                                              2          1          -    Covered              
+        bin lt                                              5          1          -    Covered              
+        bin gt                                             11          1          -    Covered              
+    Coverpoint sh_cov                                 100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin all[0]                                          5          1          -    Covered              
+        bin all[1]                                          9          1          -    Covered              
+        bin all[2]                                          2          1          -    Covered              
+        bin all[3]                                          2          1          -    Covered              
+        bin all[4]                                          4          1          -    Covered              
+        bin all[5]                                          1          1          -    Covered              
+        bin all[6]                                          1          1          -    Covered              
+        bin all[7]                                          2          1          -    Covered              
+    Coverpoint result_cov                             100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low                                            96          1          -    Covered              
+        bin mid                                            61          1          -    Covered              
+        bin high                                           43          1          -    Covered              
+    Coverpoint result_h_cov1                          100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low                                            25          1          -    Covered              
+        bin mid                                             4          1          -    Covered              
+        bin high                                            2          1          -    Covered              
+    Cross op_ovf_cross                                100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <op[2],values[1]>                          27          1          -    Covered              
+            bin <op[0],values[1]>                          14          1          -    Covered              
+            bin <op[2],values[0]>                           4          1          -    Covered              
+            bin <op[0],values[0]>                          15          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin op_no_ovf                          140                     -    Occurred             
+    Cross op_carry_cross                              100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <op[0],values[1]>                          14          1          -    Covered              
+            bin <op[0],values[0]>                          15          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin op_no_ovf                          171                     -    Occurred             
+
+COVERGROUP COVERAGE:
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /alu_tb_sv_unit/alu_coverage/cg_alu             100.00%        100          -    Covered              
+    covered/total bins:                                    41         41          -                      
+    missing/total bins:                                     0         41          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint a_cov                                  100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low                                            66          1          -    Covered              
+        bin mid                                            79          1          -    Covered              
+        bin high                                           55          1          -    Covered              
+    Coverpoint b_cov                                  100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low                                            94          1          -    Covered              
+        bin mid                                            69          1          -    Covered              
+        bin high                                           37          1          -    Covered              
+    Coverpoint op_cov                                 100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin op[0]                                          29          1          -    Covered              
+        bin op[1]                                          21          1          -    Covered              
+        bin op[2]                                          31          1          -    Covered              
+        bin op[3]                                          26          1          -    Covered              
+        bin op[4]                                          18          1          -    Covered              
+        bin op[5]                                          22          1          -    Covered              
+        bin op[6]                                          24          1          -    Covered              
+        bin op[7]                                          29          1          -    Covered              
+    Coverpoint carry_cov                              100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin values[0]                                     186          1          -    Covered              
+        bin values[1]                                      14          1          -    Covered              
+    Coverpoint ovf_cov                                100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin values[0]                                     159          1          -    Covered              
+        bin values[1]                                      41          1          -    Covered              
+    Coverpoint cmp_cov                                100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin eq                                              2          1          -    Covered              
+        bin lt                                              5          1          -    Covered              
+        bin gt                                             11          1          -    Covered              
+    Coverpoint sh_cov                                 100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin all[0]                                          5          1          -    Covered              
+        bin all[1]                                          9          1          -    Covered              
+        bin all[2]                                          2          1          -    Covered              
+        bin all[3]                                          2          1          -    Covered              
+        bin all[4]                                          4          1          -    Covered              
+        bin all[5]                                          1          1          -    Covered              
+        bin all[6]                                          1          1          -    Covered              
+        bin all[7]                                          2          1          -    Covered              
+    Coverpoint result_cov                             100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low                                            96          1          -    Covered              
+        bin mid                                            61          1          -    Covered              
+        bin high                                           43          1          -    Covered              
+    Coverpoint result_h_cov1                          100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low                                            25          1          -    Covered              
+        bin mid                                             4          1          -    Covered              
+        bin high                                            2          1          -    Covered              
+    Cross op_ovf_cross                                100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <op[2],values[1]>                          27          1          -    Covered              
+            bin <op[0],values[1]>                          14          1          -    Covered              
+            bin <op[2],values[0]>                           4          1          -    Covered              
+            bin <op[0],values[0]>                          15          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin op_no_ovf                          140                     -    Occurred             
+    Cross op_carry_cross                              100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <op[0],values[1]>                          14          1          -    Covered              
+            bin <op[0],values[0]>                          15          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin op_no_ovf                          171                     -    Occurred             
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 1
+
+Total Coverage By Instance (filtered view): 100.00%
+

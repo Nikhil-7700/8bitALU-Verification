@@ -1,0 +1,101 @@
+====================================================================================
+======================== ALU FORMAL VERIFICATION REPORT ============================
+====================================================================================
+
+Project:    8-bit ALU Functional Verification
+Engineer:   Padmanabha Nikhil Bhimavarapu
+Date:       August 04, 2025
+Tool:       Questa Sim (batch mode, coverage reporting enabled)
+
+------------------------------------------------------------------------------------
+1. DUT & Verification Objective
+------------------------------------------------------------------------------------
+- Device Under Test: 8-bit Parameterizable ALU
+- Spec Reference: See attached "ALU-Verification-Plan.txt"
+- Objective: Achieve 100% functional coverage for all arithmetic, logic, and shift operations, flags, and edge cases, as enumerated in the verification test plan.
+
+------------------------------------------------------------------------------------
+2. Testbench Architecture
+------------------------------------------------------------------------------------
+- Modular OOP testbench:
+   - Interface (alu_if.sv)
+   - Transaction Class (alu_transaction.sv)
+   - Driver, Monitor, Scoreboard (alu_driver.sv, alu_monitor.sv, alu_scoreboard.sv)
+   - Constrained-random and directed stimulus
+   - Self-checking with scoreboard vs. software reference model
+   - Class-based SystemVerilog coverage (alu_coverage.sv; see Section 4)
+- Simulation controlled via .do scripts in batch mode, auto-generating coverage database and reports.
+
+------------------------------------------------------------------------------------
+3. Test Plan Overview
+------------------------------------------------------------------------------------
+- Core operations: ADD, SUB, MUL, SHL, CMP, AND, OR, XOR (see ALU-Verification-Plan.txt)
+- Exhaustive directed tests:
+   - All opcodes, all flag changes, edge/boundary values, random values
+- Constraints:
+   - SUB: operand_a >= operand_b
+   - SHL: only operand_b[2:0] used
+   - All legal functional paths per spec tested.
+- Success Criteria:
+   - All scoreboard comparisons PASS (DUT == reference at all times)
+   - All coverage bins and goals defined in test plan are 100% hit
+
+------------------------------------------------------------------------------------
+4. Coverage Results
+------------------------------------------------------------------------------------
+- Method: SystemVerilog covergroup with partitioned bins for all key scenarios:
+   - operand_a/b: low/mid/high
+   - all op_sel cases
+   - all flags for relevant operations
+   - result/result_h coverage for relevant operations
+   - cross-coverage for op_sel with flag combinations
+
+  (See appended "cov_report.txt" for full detail.)
+
+Summary:
+---------
+Covergroup: alu_coverage::cg_alu
+  - Bins covered: 41 / 41     (100%)
+  - All coverpoints: 100% hit
+  - All cross bins: 100% hit
+  - No missing/unreachable bins
+
+  Example (from report):
+      Coverpoint op_cov:         100% (all ops used)
+      Coverpoint carry_cov:      100% (both values)
+      Result_h_cov1:             100% (all bins for MUL)
+      Cross op_ovf_cross:        100% (all combos for op_sel/ovf_f)
+
+------------------------------------------------------------------------------------
+5. Scoreboard Results
+------------------------------------------------------------------------------------
+- All testcases passed automated checking
+- No FAILs detected for any test, random or directed
+- Output flags and result fields always matched reference model
+
+------------------------------------------------------------------------------------
+6. Bugs Found and Resolved
+------------------------------------------------------------------------------------
+- No design bugs detected
+
+------------------------------------------------------------------------------------
+7. Limitations and Exclusions
+------------------------------------------------------------------------------------
+- No coverage bins missed or "untestable"
+- No illegal paths required by functional spec
+
+------------------------------------------------------------------------------------
+8. Attachments and Artifacts
+------------------------------------------------------------------------------------
+- ALU-Verification-Plan.txt   (feature-by-feature requirements and test mapping)
+- cov_report.txt              (full coverage report, 100% all bins covered)
+- All source code and simulation scripts are archived for regression use
+
+------------------------------------------------------------------------------------
+9. Conclusions and Signoff Recommendation
+------------------------------------------------------------------------------------
+- Achieved 100% functional coverage meeting all plan goals.
+- All stimulus scenarios, flags, and edge cases addressed.
+- Testbench and framework archived for future reuse and regression.
+
+====================================================================================

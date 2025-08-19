@@ -1,0 +1,187 @@
+====================================================================================
+============================ ALU SPECIFICATION ANALYSIS ============================
+====================================================================================
+
+Design file: alu.sv
+Parameter: WIDTH = 8
+
+------------------------------------------------------------------------------------
+Feature 1: ADD Operation (op_sel = 3'b000)
+------------------------------------------------------------------------------------
+RTL Behavior:
+    - {carry_f, result} = operand_a + operand_b
+    - ovf_f = carry_f
+    - result_h = 0, cmp_f = 0
+
+Inputs:
+    - operand_a [7:0] (unsigned)
+    - operand_b [7:0] (unsigned)
+    - op_sel = 3'b000
+
+Outputs:
+    - result   = (operand_a + operand_b) mod 256
+    - carry_f  = 1 if sum > 255, else 0
+    - ovf_f    = carry_f
+    - result_h = 0
+    - cmp_f    = 2'b00
+
+Details/Corner Cases:
+    - Addition of zeros
+    - Addition causing carry/overflow (e.g. 255+1)
+    - Only unsigned sum, no signed overflow checked
+    - All unused outputs (result_h, cmp_f) = 0
+
+------------------------------------------------------------------------------------
+Feature 2: SUB Operation (op_sel = 3'b001)
+------------------------------------------------------------------------------------
+RTL Behavior:
+    - result = operand_a - operand_b
+    - All other outputs = 0
+
+Inputs:
+    - operand_a [7:0]
+    - operand_b [7:0] (should have operand_a >= operand_b)
+    - op_sel = 3'b001
+
+Outputs:
+    - result   = operand_a - operand_b
+    - carry_f, ovf_f, result_h, cmp_f = 0
+
+Details/Corner Cases:
+    - Subtraction by zero, subtraction resulting in zero
+    - No explicit handling of borrow/underflow
+    - Unused outputs = 0
+
+------------------------------------------------------------------------------------
+Feature 3: MUL Operation (op_sel = 3'b010)
+------------------------------------------------------------------------------------
+RTL Behavior:
+    - {result_h, result} = operand_a * operand_b
+    - ovf_f = (result_h != 0)
+    - carry_f = 0, cmp_f = 0
+
+Inputs:
+    - operand_a [7:0]
+    - operand_b [7:0]
+    - op_sel = 3'b010
+
+Outputs:
+    - result   = lower 8 bits of (operand_a * operand_b)
+    - result_h = upper 8 bits of (operand_a * operand_b)
+    - ovf_f    = 1 if result_h != 0, else 0
+    - carry_f  = 0
+    - cmp_f    = 2'b00
+
+Details/Corner Cases:
+    - Multiplication by zero
+    - Multiplication causing upper bits to be set (result_h ≠ 0)
+    - Max*max (255*255 = 65025 = 8'h01, result_h=8'hFE)
+    - Unused outputs = 0
+
+------------------------------------------------------------------------------------
+Feature 4: SHL Operation (op_sel = 3'b011)
+------------------------------------------------------------------------------------
+RTL Behavior:
+    - result = operand_a << operand_b[2:0]
+    - All other outputs = 0
+
+Inputs:
+    - operand_a [7:0]
+    - operand_b [7:0] (only [2:0] used)
+    - op_sel = 3'b011
+
+Outputs:
+    - result = operand_a shifted left by operand_b[2:0]
+    - carry_f, ovf_f, result_h, cmp_f = 0
+
+Details/Corner Cases:
+    - Shift by 0 (no change)
+    - Shift by 7 (most bits may be lost)
+    - Only lower 3 bits of operand_b matter, higher bits ignored
+
+------------------------------------------------------------------------------------
+Feature 5: CMP Operation (op_sel = 3'b100)
+------------------------------------------------------------------------------------
+RTL Behavior:
+    - cmp_f = 2'b01 if operand_a < operand_b
+    - cmp_f = 2'b10 if operand_a > operand_b
+    - cmp_f = 2'b11 if operand_a == operand_b
+    - All other outputs = 0
+
+Inputs:
+    - operand_a [7:0]
+    - operand_b [7:0]
+    - op_sel = 3'b100
+
+Outputs:
+    - cmp_f as above
+    - result=result_h=carry_f=ovf_f=0
+
+Details/Corner Cases:
+    - a == b, a < b, a > b
+    - Check for "never 2'b00"
+
+------------------------------------------------------------------------------------
+Feature 6: Bitwise AND Operation (op_sel = 3'b101)
+------------------------------------------------------------------------------------
+RTL Behavior:
+    - result = operand_a & operand_b
+    - All other outputs = 0
+
+Inputs:
+    - operand_a [7:0]
+    - operand_b [7:0]
+    - op_sel = 3'b101
+
+Outputs:
+    - result = bitwise AND of inputs
+    - carry_f, ovf_f, result_h, cmp_f = 0
+
+Details/Corner Cases:
+    - AND with 0, AND with all 1s, alternate patterns
+
+------------------------------------------------------------------------------------
+Feature 7: Bitwise OR Operation (op_sel = 3'b110)
+------------------------------------------------------------------------------------
+RTL Behavior:
+    - result = operand_a | operand_b
+    - All other outputs = 0
+
+Inputs:
+    - operand_a [7:0]
+    - operand_b [7:0]
+    - op_sel = 3'b110
+
+Outputs:
+    - result = bitwise OR of inputs
+    - carry_f, ovf_f, result_h, cmp_f = 0
+
+Details/Corner Cases:
+    - OR with 0, OR with all 1s, alternate patterns
+
+------------------------------------------------------------------------------------
+Feature 8: Bitwise XOR Operation (op_sel = 3'b111)
+------------------------------------------------------------------------------------
+RTL Behavior:
+    - result = operand_a ^ operand_b
+    - All other outputs = 0
+
+Inputs:
+    - operand_a [7:0]
+    - operand_b [7:0]
+    - op_sel = 3'b111
+
+Outputs:
+    - result = bitwise XOR of inputs
+    - carry_f, ovf_f, result_h, cmp_f = 0
+
+Details/Corner Cases:
+    - XOR with 0, XOR with all 1s, alternate patterns
+
+------------------------------------------------------------------------------------
+Global Notes:
+- For all op_sel values not in [0:7], outputs default safely to 0 (by always_comb defaults).
+- For all non-applicable outputs in a given operation, the value must be 0.
+- No signed/overflow support implied; all arithmetic is unsigned.
+
+====================================================================================

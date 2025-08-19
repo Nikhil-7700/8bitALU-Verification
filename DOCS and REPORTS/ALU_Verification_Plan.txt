@@ -1,0 +1,141 @@
+====================================================================================
+============================ ALU VERIFICATION TEST PLAN ============================
+====================================================================================
+
+
+ALU operations:
+	1) Addition			(ADD)	->	3’b000  (sum, carry-out)
+	2) Subtraction     	(SUB)	->	3’b001  (a – b)
+	3) Multiplication  	(MUL)	->	3’b010  (low word, ovf, high word)
+	4) Left Shift      	(SHL)	->	3’b011  (a <<  b[2:0])
+	5) Right Shift     	(CMP)	->	3’b100  comparator
+	6) Bitwise AND     	(AND)	->	3’b101
+	7) Bitwise OR      	(OR	)	->	3’b110
+	8) Bitwise XOR     	(XOR)	->	3’b111
+	
+Inputs : operand_a	->	Input A
+		 operand_b	->	Input B
+		 op_sel		->	Operation Select
+		 
+Outputs: result		->	Result with (WIDTH) bits
+		 result_h	->  Overflown result for multiplication
+		 carry_f	->	Carry for addition
+		 ovf_f		->	Overflow flag for ADD and MUL
+
+Feature 1: ADD Operation (op_code = 0)
+	- Specification: result = operand_a + operand_b, carry_f = overflow bit
+	- Test scenarios:
+		* Addition of 0s
+		* Addition with 0
+		* Normal addition (no carry)
+		* Addition with carry
+		* Maximum value operands
+		* Randomized Testing
+	- Success criteria: result matches expected sum, carry_f correct
+	- Coverage goals: All carry combinations tested
+	
+Feature 2: SUB Operation (op_code = 1)
+	- Specification: result = operand_a - operand_b
+	- Test scenarios:
+		* Subtraction of 0s
+		* Subtraction by 0
+		* Subtraction by itself
+		* Normal Subtraction
+		* Randomized Testing	-> Constraint: operand_a > operand_b
+	- Success criteria: result matches expected diff
+	- Coverage goals: All combinations tested
+	
+Feature 3: MUL Operation (op_code = 2)
+	- Specification: {result_h, result} = operand_a * operand_b, ovf_f = (result_h != 0)
+	- Test scenarios:
+		* Multiplication of 0s
+		* Multiplication with 0
+		* Multiplication with 1
+		* Normal multiplication (no overflow)
+		* Multiplication with overflow
+		* Maximum value operands
+		* Randomized Testing
+	- Success criteria: result matches expected product, ovf_f correct
+	- Coverage goals: All combinations tested
+	
+Feature 4: SHL Operation (op_code = 3)
+	- Specification: result = operand_a << operand_b[2:0]
+	- Test scenarios:
+		* Basic Shift Tests:
+			~ Shift by 0 positions
+			~ Shift by 1 position
+			~ Shift by maximum
+		* Boundary Value Tests
+			~ operand_a = 0
+			~ Maximum operand
+			~ Pattern operand
+		* Bit Loss Detection
+			~ MSB loss
+			~ Multiple bits lost
+		* Edge Cases
+			~ Large shift amounts (Test with operand_b > 7 )
+			~ Power of 2 patterns
+	- Success criteria: 
+		* Result matches expected result
+		* Only operand_b[2:0] affects shift amount
+		* No wrap around
+		* carry_f and ovf_f remain 0
+		
+Feature 5: CMP Operation (op_code = 4)
+	- Specification: operand_a <  operand_b	->	cmp_f = 2'b01
+					 operand_a >  operand_b	->	cmp_f = 2'b10
+					 operand_a == operand_b	->	cmp_f = 2'b11
+	- Test scenarios:
+		* Test Less than
+		* Test Greater than
+		* Test Equal for 0
+		* Test Equal for maximum value
+	- Success Criteria:
+		* Correct cmp_f output for all combinations
+		* No illegal or X values on outputs
+		* result, carry_f, ovf_f, result_h must remain 0
+		
+Feature 6: Bitwise AND Operation (op_code = 5)
+	- Specification: result = operand_a & operand_b
+	- Test scenarios:
+		* Basic AND operations:
+			~ Bitwise AND of 2 '0 (0 & 0)
+			~ Bitwise AND of 2 '1 (0xFF & 0xFF)
+			~ Bitwise AND of alternating patterns
+			~ Bitwise AND with itself
+		* Edge cases:
+			~ Bitwise AND with '0
+			~ Bitwise AND with '1
+		* Randomized Testing
+	- Success Criteria: Result output always equals bitwise AND of operand_a and operand_b
+	- All flags are 0
+	
+Feature 7: Bitwise OR Operation (op_code = 6)
+	- Specification: result = operand_a | operand_b
+	- Test scenarios:
+		* Basic OR operations:
+			~ Bitwise OR of 2 '0 (0 | 0)
+			~ Bitwise OR of 2 '1 (0xFF | 0xFF)
+			~ Bitwise OR of alternating patterns
+			~ Bitwise OR with itself
+		* Edge cases:
+			~ Bitwise OR with '0
+			~ Bitwise OR with '1
+		* Randomized Testing
+	- Success Criteria: Result output always equals bitwise OR of operand_a and operand_b
+	- All flags are 0
+	
+Feature 8: Bitwise XOR Operation (op_code = 7)
+	- Specification: result = operand_a ^ operand_b
+	- Test scenarios:
+		* Basic OR operations:
+			~ Bitwise XOR of 2 '0 (0 ^ 0)
+			~ Bitwise XOR of 2 '1 (0xFF ^ 0xFF)
+			~ Bitwise XOR of alternating patterns
+			~ Bitwise XOR with itself
+		* Edge cases:
+			~ Bitwise OR with '0
+			~ Bitwise OR with '1
+		* Randomized Testing
+	- Success Criteria: Result output always equals bitwise OR of operand_a and operand_b
+	- All flags are 0
